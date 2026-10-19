@@ -1,19 +1,23 @@
 {
-    "name": "mtdowling/cron-expression",
+    "name": "dragonmantank/cron-expression",
     "type": "library",
     "description": "CRON for PHP: Calculate the next or previous run date and determine if a CRON expression is due",
     "keywords": ["cron", "schedule"],
     "license": "MIT",
-    "authors": [{
-        "name": "Michael Dowling",
-        "email": "mtdowling@gmail.com",
-        "homepage": "https://github.com/mtdowling"
-    }],
+    "authors": [
+        {
+            "name": "Chris Tankersley",
+            "email": "chris@ctankersley.com",
+            "homepage": "https://github.com/dragonmantank"
+        }
+    ],
     "require": {
-        "php": ">=7.0.0"
+        "php": "^8.2|^8.3|^8.4|^8.5"
     },
     "require-dev": {
-        "phpunit/phpunit": "~5.7"
+        "phpstan/phpstan": "^2.1.31",
+        "phpunit/phpunit": "^11.5.43 || ^12.4",
+        "phpstan/extension-installer": "^1.4.3"
     },
     "autoload": {
         "psr-4": {
@@ -22,7 +26,25 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Tests\\": "tests/Cron/"
+            "Cron\\Tests\\": "tests/Cron/"
+        }
+    },
+    "replace": {
+        "mtdowling/cron-expression": "^1.0"
+    },
+    "scripts": {
+        "phpstan": "./vendor/bin/phpstan analyze",
+        "test": "phpunit"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-master": "3.x-dev"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "ocramius/package-versions": true,
+            "phpstan/extension-installer": true
         }
     },
     "abandoned": "dragonmantank/cron-expression"
